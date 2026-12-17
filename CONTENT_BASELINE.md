@@ -21,7 +21,7 @@
 ```text
 94cd10d1649889447b3f5b8c613ca8f02aba8e4a7ec8ca48a9195f704e6c2cdd  src/data/cv.json
 76dd9dd5b1fbe36081512437e373c834fa4fa90e7cc384d24763e5ab18105dd3  src/data/cv-eng.json
-7aaf8bfcb49e45d86422cf774e34bee4c551c74351e3b4fa92f687147ec25be1  projects/projects.tsv
+fa6fc1661eae89e82dc3d38a477daf0ac3beec47f13e3fdfb2f9c6292f4a21ff  projects/projects.tsv
 5c8d69a03017e59d9c7f732d582d3596e9f6d9a233de3b45ac4c2d5c5b79ac93  src/i18n/en.json
 032e02fdb04c21249eb70b109d77deaaa7548fd66658c3cdd9bb90b6e2bccd58  src/i18n/nl.json
 0ef42c1dfa06c0e24ddedc131aecbcc1edbf4cd842af4901b54868b9c3a199d7  CV/cv.md
@@ -34,7 +34,7 @@
 - The skills section was refreshed on 2026-11-14 with Karel's supplied list, with a few corrections: FastAPI is grouped under Python, `LibreOffice` is spelled correctly, and outdated/duplicated tool entries were removed.
 - `projects/projects.tsv` was regenerated from the Google Sheet by the sheet-write pipeline (`de2a2b8`, 2026-11-14); the hash above is post-rebase. The sheet remains the source of truth — do not hand-edit the TSV.
 - On 2026-11-19 Karel removed the `YouTube Playlist Collector` project from both the Google Sheet and `projects/projects.tsv`; `sheet-sync.js --dry-run` confirms sheet and TSV are identical (19 projects). The hash above is updated accordingly.
-- On 2026-12-09 Karel added `Connective Plugin Linux (fork + PR #55)` (type `github`, sheet row 21 via `sheet-write.js`, then `sheet-sync`; 20 projects). The GitHub link points to the merged upstream PR (roelderickx/connective-plugin-linux#55, stderr-diagnostics/redaction hardening) rather than Karel's fork, per his choice. The hash above is updated accordingly.
+- On 2026-12-09 `Connective Plugin Linux (fork + PR #55)` was added (sheet row 21 via `sheet-write.js`, then `sheet-sync`; 20 projects). **Removed again on 2026-12-17**: the merge landed on upstream branch `ai-slop`, not on `main` (default branch, still `d4482bc`), so the contribution is not on the branch users install from. Sheet row 21 deleted via Sheets API (`deleteDimension`), `sheet-sync` regenerated `projects/projects.tsv` (19 projects); `sheet-sync --dry-run` confirms sheet and TSV are identical. The hash above is updated accordingly.
 - The live links for Vegan BioTech Report and Longevity Food Health were corrected to their lowercase GitHub Pages URLs on 2026-11-14; GitHub Pages paths are case-sensitive.
 - The live site was serving the old profile and skills until V2 went live. Since 2026-11-14 it serves the current content in this baseline.
 - Projects still match the live site verbatim; the remaining CV fields are unchanged apart from the approved profile and skills updates.
