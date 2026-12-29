@@ -92,12 +92,21 @@ async function fetchStatus(url, method) {
 async function checkUrl(url) {
   // Try HEAD first; some servers reject it. Fall back to GET on method/status quirks.
   let result = await fetchStatus(url, "HEAD");
-  if (!result.ok) return { url, ...result, method: "HEAD" };
+  if (!result.ok) {
+    // One retry for transient network errors.
+    const retry = await fetchStatus(url, "GET");
+    return { url, ...retry, method: "GET" };
+  }
 
   const retryWithGet = [400, 401, 403, 405, 406, 409, 429, 500, 501, 502, 503];
   if (retryWithGet.includes(result.status)) {
-    const getResult = await fetchStatus(url, "GET");
-    // Prefer GET result when HEAD looked suspicious.
+    let getResult = await fetchStatus(url, "GET");
+    // One retry for transient server/network failures.
+    if (!getResult.ok || getResult.status >= 500) {
+      await new Promise((r) => setTimeout(r, 1000));
+      const retry = await fetchStatus(url, "GET");
+      if (retry.ok || !getResult.ok) getResult = retry;
+    }
     if (getResult.ok) return { url, ...getResult, method: "GET", headStatus: result.status };
     return { url, ...getResult, method: "GET", headStatus: result.status };
   }
