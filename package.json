@@ -12,7 +12,8 @@
     "build:prototype": "node scripts/build-prototype.mjs",
     "deploy:prototype": "gh-pages -d dist",
     "sheet:sync": "node scripts/sheet-sync.js",
-    "sheet:write": "node scripts/sheet-write.js"
+    "sheet:write": "node scripts/sheet-write.js",
+    "check-links": "node scripts/check-links.mjs"
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"

@@ -51,6 +51,9 @@ jobs:
           fi
           curl -fsSL "$URL" -o projects/projects.tsv
 
+      - name: Check links
+        run: pnpm run check-links
+
       - name: Commit updated projects.tsv to main
         run: |
           git add projects/projects.tsv
