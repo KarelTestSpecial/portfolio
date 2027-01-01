@@ -277,11 +277,10 @@ function renderAthena() {
 
   $("#showcase-grid").innerHTML = sites
     .map(
-      (site, index) => `
+      (site) => `
         <a class="showcase-card" href="${esc(site.url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(t("a11y.athenaVisit").replace("{name}", site.name))}">
           <img class="showcase-image" src="${esc(site.image)}" alt="${esc(t("a11y.athenaShot").replace("{name}", site.name))}" loading="lazy">
           <span class="showcase-overlay"></span>
-          <span class="showcase-card-top"><span>${String(index + 1).padStart(2, "0")}</span><span>${esc(site.category)}</span></span>
           <span class="showcase-card-body">
             <span class="showcase-title">${esc(site.name)}</span><span class="showcase-arrow">↗</span>
           </span>
