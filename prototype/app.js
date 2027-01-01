@@ -108,22 +108,6 @@ function renderProjectFilters() {
     ? `${state.projects.length} projecten`
     : `${state.projects.length} projects`;
   $("#project-count").textContent = projectCount;
-
-  const capabilityLabels = {
-    website: t("projects.websites"),
-    chrome: t("projects.chromeExtensions"),
-    github: t("projects.githubProjects"),
-  };
-
-  $$(".capability-card").forEach((card) => {
-    const filter = card.dataset.filter;
-    const label = $("[data-capability-label]", card);
-    const count = $("[data-capability-count]", card);
-    if (label) label.textContent = capabilityLabels[filter] || filter;
-    if (count) count.textContent = String(counts[filter] || 0).padStart(2, "0");
-    card.classList.toggle("is-active", filter === state.filter);
-    card.setAttribute("aria-pressed", String(filter === state.filter));
-  });
 }
 
 function renderProjects() {
@@ -360,13 +344,6 @@ $(".theme-toggle").addEventListener("click", () => {
 
 $("#filters").addEventListener("click", (event) => {
   const button = event.target.closest(".filter");
-  if (!button) return;
-  state.filter = button.dataset.filter;
-  renderProjects();
-});
-
-$("#capability-band").addEventListener("click", (event) => {
-  const button = event.target.closest(".capability-card");
   if (!button) return;
   state.filter = button.dataset.filter;
   renderProjects();
