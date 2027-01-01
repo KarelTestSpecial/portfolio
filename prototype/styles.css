@@ -20,7 +20,7 @@
   --fs-contact: clamp(28px, 3.6vw, 54px);
   --fs-body: 16px;
   --fs-small: 16px;
-  --fs-cv: 15px;
+  --fs-cv: 16px;
   --fs-cv-label: 15px;
   --fs-micro: 16px;
   --fs-tag: 13px;
@@ -1176,6 +1176,20 @@ main {
   grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
   gap: 48px;
   align-items: end;
+}
+
+.contact-intro {
+  display: grid;
+  gap: 24px;
+}
+
+.contact-photo {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
 }
 
 .contact-text {
