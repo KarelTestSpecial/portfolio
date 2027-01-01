@@ -129,8 +129,8 @@ function renderProjectFilters() {
 function renderProjects() {
   const groups = [
     { key: "website", label: t("projects.websites") },
-    { key: "chrome", label: t("projects.chromeExtensions") },
     { key: "github", label: t("projects.githubProjects") },
+    { key: "chrome", label: t("projects.chromeExtensions") },
   ];
 
   const list = $("#project-list");
