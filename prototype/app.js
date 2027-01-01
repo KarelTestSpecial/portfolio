@@ -128,8 +128,8 @@ function renderProjectFilters() {
 
 function renderProjects() {
   const groups = [
-    { key: "website", label: t("projects.websites") },
     { key: "github", label: t("projects.githubProjects") },
+    { key: "website", label: t("projects.websites") },
     { key: "chrome", label: t("projects.chromeExtensions") },
   ];
 
