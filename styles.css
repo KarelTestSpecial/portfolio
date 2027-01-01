@@ -12,19 +12,19 @@
   --mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   --max: 1440px;
   --pad: clamp(20px, 4vw, 64px);
-  --fs-hero: clamp(70px, 13.2vw, 208px);
-  --fs-display: clamp(38px, 4.4vw, 66px);
-  --fs-profile: clamp(19px, 1.5vw, 22px);
-  --fs-project: clamp(23px, 2vw, 32px);
-  --fs-showcase: clamp(21px, 1.7vw, 28px);
+  --fs-hero: clamp(70px, 13.2vw, 170px);
+  --fs-display: clamp(60px, 4.4vw, 66px);
+  --fs-profile: clamp(16px, 1.5vw, 22px);
+  --fs-project: clamp(32px, 2vw, 32px);
+  --fs-showcase: clamp(22px, 1.7vw, 28px);
   --fs-contact: clamp(28px, 3.6vw, 54px);
   --fs-body: 16px;
-  --fs-small: 15px;
-  --fs-cv: 14px;
-  --fs-cv-label: 10px;
-  --fs-micro: 11px;
-  --fs-tag: 10px;
-  --fs-brand: 20px;
+  --fs-small: 16px;
+  --fs-cv: 15px;
+  --fs-cv-label: 15px;
+  --fs-micro: 16px;
+  --fs-tag: 13px;
+  --fs-brand: 36px;
   color-scheme: light;
 }
 
@@ -279,7 +279,7 @@ main {
 .hero-title-wrap {
   position: relative;
   z-index: 2;
-  padding: clamp(28px, 5vw, 64px) 0 clamp(24px, 4vw, 48px);
+  padding: 0 0 clamp(24px, 4vw, 48px);
 }
 
 .hero-kicker {
@@ -712,6 +712,19 @@ main {
   color: color-mix(in srgb, var(--paper) 70%, transparent);
 }
 
+[data-theme="dark"] .capability-band .capability-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(17, 17, 15, 0.18);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .capability-band .capability-caption {
+  z-index: 2;
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -812,10 +825,14 @@ main {
 }
 
 .project-row:hover {
-  background: var(--ink);
+  background: var(--accent);
   color: var(--paper);
   padding-left: 24px;
   padding-right: 24px;
+}
+
+[data-theme="dark"] .project-row:hover {
+  background: color-mix(in srgb, var(--accent) 85%, #11110f);
 }
 
 .project-row.is-hidden {
@@ -1036,7 +1053,7 @@ main {
 
 .experience-role {
   margin: 0;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -1137,33 +1154,18 @@ main {
   margin-right: calc(var(--pad) * -1);
   padding-left: var(--pad);
   padding-right: var(--pad);
-  background: var(--ink);
-  color: var(--paper);
-  border-top: 1px solid var(--ink);
-}
-
-.section-head-light {
-  border-color: var(--line-light);
-}
-
-.section-head-light .section-index {
-  color: var(--accent-2);
-}
-
-.section-head-light .section-count {
-  color: color-mix(in srgb, var(--paper) 58%, transparent);
 }
 
 .athena-intro {
   max-width: 70ch;
   margin: -20px 0 44px;
-  font-size: clamp(17px, 1.5vw, 21px);
+  font-size: clamp(18px, 1.5vw, 21px);
   line-height: 1.45;
-  color: color-mix(in srgb, var(--paper) 76%, transparent);
+  color: color-mix(in srgb, var(--ink) 76%, transparent);
 }
 
 .athena-intro a {
-  color: var(--paper);
+  color: var(--ink);
   border-bottom: 1px solid var(--accent-2);
   transition: color 160ms ease, border-color 160ms ease;
 }
@@ -1175,8 +1177,8 @@ main {
 .showcase-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  border-top: 1px solid var(--line-light);
-  border-left: 1px solid var(--line-light);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
 }
 
 .showcase-card {
@@ -1185,8 +1187,8 @@ main {
   min-height: 260px;
   padding: 0;
   overflow: hidden;
-  border-right: 1px solid var(--line-light);
-  border-bottom: 1px solid var(--line-light);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   background: var(--paper-2);
   color: #f3f0e8;
   isolation: isolate;
@@ -1210,24 +1212,6 @@ main {
   inset: 0;
   z-index: 1;
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.08) 38%, rgba(0, 0, 0, 0.82) 100%);
-}
-
-.showcase-card-top {
-  position: absolute;
-  top: 0;
-  right: 0;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 22px;
-  font-family: var(--mono);
-  font-size: var(--fs-tag);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(243, 240, 232, 0.72);
 }
 
 .showcase-card-body {
