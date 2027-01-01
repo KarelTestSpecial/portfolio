@@ -21,7 +21,7 @@
 ```text
 94cd10d1649889447b3f5b8c613ca8f02aba8e4a7ec8ca48a9195f704e6c2cdd  src/data/cv.json
 76dd9dd5b1fbe36081512437e373c834fa4fa90e7cc384d24763e5ab18105dd3  src/data/cv-eng.json
-fa6fc1661eae89e82dc3d38a477daf0ac3beec47f13e3fdfb2f9c6292f4a21ff  projects/projects.tsv
+c835fb1660912752f37eb138d6b8462776d25b33420f0e280bf3703ee95c1fc3  projects/projects.tsv
 5c8d69a03017e59d9c7f732d582d3596e9f6d9a233de3b45ac4c2d5c5b79ac93  src/i18n/en.json
 032e02fdb04c21249eb70b109d77deaaa7548fd66658c3cdd9bb90b6e2bccd58  src/i18n/nl.json
 0ef42c1dfa06c0e24ddedc131aecbcc1edbf4cd842af4901b54868b9c3a199d7  CV/cv.md
@@ -39,3 +39,4 @@ fa6fc1661eae89e82dc3d38a477daf0ac3beec47f13e3fdfb2f9c6292f4a21ff  projects/proje
 - The live site was serving the old profile and skills until V2 went live. Since 2026-11-14 it serves the current content in this baseline.
 - Projects still match the live site verbatim; the remaining CV fields are unchanged apart from the approved profile and skills updates.
 - The English CV is maintained as `src/data/cv-eng.json`; it is not a literal translation of `CV/cv.md` and must not be regenerated from it.
+- On 2027-01-01 Karel reordered the projects on his request: sheet rows rewritten via `sheet-write.js --force` (readback confirmed), `sheet-sync` regenerated the TSV, and the group order in `prototype/app.js` `renderProjects()` changed to website → github → chrome. Within each group the listed projects come first (websites: Athena, De Vrije Realiteit, Prof. Bert George, Vegan Diet Analyzer; github: MACCHA, PR #1371, PR #1396, PR #7891; chrome: AI Studio File Reader, Battery Percentage, Zeer Praktische Klok, New Tab Organizer, NotebookLM Source Uploader); unlisted projects keep their relative order at the end of their group. The hash above is updated accordingly.
